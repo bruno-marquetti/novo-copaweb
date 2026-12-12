@@ -386,7 +386,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             if (sessao) {
                 mostrarToast('Conta criada! Entrando...', 'sucesso');
-                setTimeout(() => window.location.href = './campeonatos.html', 1200);
+                setTimeout(() => window.location.href = './campeonato.html', 1200);
             } else {
                 mostrarToast('Conta criada! Confirme seu e-mail antes de entrar.', 'sucesso');
                 setTimeout(() => window.location.href = './login.html', 2500);
