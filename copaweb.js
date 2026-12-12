@@ -1,9 +1,9 @@
-import { supabase } from './supabase.js?v=7';
+import { supabase } from './supabase.js?v=8';
 import {
     PLATAFORMAS, TIPOS, STATUS, FORMATOS,
     rotulo, rotuloJogo, escapeHTML, opcoesJogoHTML, opcoesSimplesHTML, preencherFiltro,
     formatarDataHora
-} from './catalogo.js?v=7';
+} from './catalogo.js?v=8';
 
 let campeonatosData = [];
 let contagemInscritos = {};
@@ -144,7 +144,7 @@ async function renderizarCampeonatos() {
         card.querySelector('.linha-vagas').textContent = `Vagas: ${inscritos}/${camp.vagas ?? '-'} • ${statusTexto}`;
         const btn = card.querySelector('.btn-card');
         btn.textContent = textoBotao;
-        btn.href = `${PREFIXO_PAGINAS}campeonato.html?id=${encodeURIComponent(camp.id)}`;
+        btn.href = `${PREFIXO_PAGINAS}torneio.html?id=${encodeURIComponent(camp.id)}`;
 
         fragmento.appendChild(card);
     });
@@ -252,7 +252,7 @@ async function renderizarNotificacoes(session) {
         const acoes = item.querySelector('.notif-acoes');
         if (n.campeonato_id) {
             const a = document.createElement('a');
-            a.href = `campeonato.html?id=${encodeURIComponent(n.campeonato_id)}`;
+            a.href = `torneio.html?id=${encodeURIComponent(n.campeonato_id)}`;
             a.textContent = 'Abrir campeonato';
             acoes.appendChild(a);
         }
@@ -386,7 +386,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             if (sessao) {
                 mostrarToast('Conta criada! Entrando...', 'sucesso');
-                setTimeout(() => window.location.href = './campeonato.html', 1200);
+                setTimeout(() => window.location.href = './campeonatos.html', 1200);
             } else {
                 mostrarToast('Conta criada! Confirme seu e-mail antes de entrar.', 'sucesso');
                 setTimeout(() => window.location.href = './login.html', 2500);
@@ -457,7 +457,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     const acoes = bloco.querySelector('.linha-camp-acoes');
 
                     const ver = document.createElement('a');
-                    ver.href = `campeonato.html?id=${encodeURIComponent(camp.id)}`;
+                    ver.href = `torneio.html?id=${encodeURIComponent(camp.id)}`;
                     ver.className = 'btn-mini';
                     ver.textContent = 'Abrir';
                     acoes.appendChild(ver);
@@ -493,7 +493,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     bloco.querySelector('.linha-camp-info').textContent =
                         `${rotuloJogo(camp.jogo)} • ${rotulo(STATUS, camp.status)}${camp.pausado ? ' • ⏸ Pausado' : ''}`;
                     const a = document.createElement('a');
-                    a.href = `campeonato.html?id=${encodeURIComponent(camp.id)}#organizador`;
+                    a.href = `torneio.html?id=${encodeURIComponent(camp.id)}#organizador`;
                     a.className = 'btn-mini';
                     a.textContent = 'Gerenciar';
                     bloco.querySelector('.linha-camp-acoes').appendChild(a);

@@ -1,4 +1,4 @@
-import { supabase } from './supabase.js?v=7';
+import { supabase } from './supabase.js?v=8';
 
 export const JOGOS = [
     {

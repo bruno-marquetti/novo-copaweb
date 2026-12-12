@@ -1,9 +1,9 @@
-import { supabase } from './supabase.js?v=7';
-import { mostrarToast } from './copaweb.js?v=7';
+import { supabase } from './supabase.js?v=8';
+import { mostrarToast } from './copaweb.js?v=8';
 import {
     PLATAFORMAS, TIPOS, FORMATOS,
     rotulo, rotuloJogo, opcoesJogoHTML, opcoesSimplesHTML, formatarData
-} from './catalogo.js?v=7';
+} from './catalogo.js?v=8';
 
 const form = document.getElementById('form-campeonato');
 const idEdicao = Number(new URLSearchParams(window.location.search).get('id')) || null;
@@ -68,7 +68,7 @@ async function iniciar() {
     if (idEdicao) {
         const { data: camp } = await supabase.from('campeonatos').select('*').eq('id', idEdicao).maybeSingle();
         if (!camp) { mostrarToast('Campeonato não encontrado.', 'erro'); setTimeout(() => window.location.href = '../index.html', 1500); return; }
-        if (camp.criador_id !== uid) { mostrarToast('Apenas o organizador pode editar este campeonato.', 'erro'); setTimeout(() => window.location.href = `campeonato.html?id=${idEdicao}`, 1500); return; }
+        if (camp.criador_id !== uid) { mostrarToast('Apenas o organizador pode editar este campeonato.', 'erro'); setTimeout(() => window.location.href = `torneio.html?id=${idEdicao}`, 1500); return; }
         campOriginal = camp;
 
         const { data: insc } = await supabase.from('inscricoes').select('usuario_id').eq('campeonato_id', idEdicao);
@@ -95,7 +95,7 @@ async function iniciar() {
         el('c-regras').value = camp.regras || '';
         el('c-extras').value = (Array.isArray(camp.campos_extra) ? camp.campos_extra : []).join('\n');
         el('bloco-aviso-edicao').style.display = '';
-        el('link-voltar-camp').href = `campeonato.html?id=${idEdicao}`;
+        el('link-voltar-camp').href = `torneio.html?id=${idEdicao}`;
         el('link-voltar-camp').textContent = '← Voltar para o campeonato';
     }
     atualizarAjudaFormato();
@@ -139,7 +139,7 @@ form.addEventListener('submit', async (e) => {
         btn.disabled = false;
         if (error) { mostrarToast('Erro ao criar: ' + error.message, 'erro'); return; }
         mostrarToast('Campeonato criado!', 'sucesso');
-        setTimeout(() => { window.location.href = `campeonato.html?id=${data.id}#organizador`; }, 900);
+        setTimeout(() => { window.location.href = `torneio.html?id=${data.id}#organizador`; }, 900);
         return;
     }
 
@@ -174,7 +174,7 @@ form.addEventListener('submit', async (e) => {
     }
     btn.disabled = false;
     mostrarToast('Alterações salvas!', 'sucesso');
-    setTimeout(() => { window.location.href = `campeonato.html?id=${idEdicao}`; }, 900);
+    setTimeout(() => { window.location.href = `torneio.html?id=${idEdicao}`; }, 900);
 });
 
 iniciar();
