@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Configurações - Copaweb</title>
+    <link rel="stylesheet" href="../copaweb.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-usuario">
+    <header class="header-padrao">
+      <a href="../index.html" class="logo">
+        <img src="../imagens/logo.jpeg" alt="Copaweb Logo" />
+      </a>
+      <nav>
+        <a href="../index.html">Início</a>
+        <a href="campeonatos.html">Campeonatos</a>
+        <a href="criar-campeonato.html">Criar Campeonato</a>
+        <a href="areausuario.html">Usuário</a>
+        <a href="ajuda.html">Ajuda</a>
+        <a href="#" id="btn-sair" style="color: var(--crimson-red);">Sair</a>
+      </nav>
+    </header>
+
+    <main class="container-principal">
+      <div class="card-config">
+        <h3>Configurações da Conta</h3>
+        <form id="form-config" class="form-config">
+          <div class="form-group foto-perfil-grupo">
+            <div class="avatar avatar-config" id="config-avatar-preview"></div>
+            <div>
+              <label for="config-foto">Foto de perfil</label>
+              <input type="file" id="config-foto" accept="image/png,image/jpeg,image/webp,image/gif" />
+              <button type="button" id="btn-remover-foto" class="btn-mini btn-mini-perigo" style="margin-top:8px;">Remover foto</button>
+              <small class="dlg-ajuda">Aparece nas chaves e na lista de participantes, junto ao seu nome.</small>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Nome de Jogador</label>
+            <input type="text" id="config-nome" maxlength="100" required />
+          </div>
+          <div class="form-group">
+            <label>E-mail (Não editável)</label>
+            <input type="email" id="config-email" disabled style="background: #eee; cursor: not-allowed;" />
+          </div>
+          <div class="form-group">
+            <label>Nova Senha (deixe em branco para não alterar)</label>
+            <input type="password" id="config-senha" placeholder="********" />
+          </div>
+          <button type="submit" class="btn-salvar-config">Salvar Alterações</button>
+        </form>
+        <a href="areausuario.html" class="link-voltar" style="text-align: left; margin-top: 20px;">← Voltar para a Área do Usuário</a>
+      </div>
+    </main>
+    <script type="module" src="../copaweb.js?v=7"></script>
+  </body>
+</html>

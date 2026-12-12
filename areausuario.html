@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Área do Usuário - Copaweb</title>
+    <link rel="stylesheet" href="../copaweb.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-usuario">
+    <header class="header-padrao">
+      <a href="../index.html" class="logo">
+        <img src="../imagens/logo.jpeg" alt="Copaweb Logo" />
+      </a>
+      <nav>
+        <a href="../index.html">Início</a>
+        <a href="campeonatos.html">Campeonatos</a>
+        <a href="criar-campeonato.html">Criar Campeonato</a>
+        <a href="areausuario.html" class="ativo">Usuário</a>
+        <a href="ajuda.html">Ajuda</a>
+        <a href="#" id="btn-sair" style="color: var(--crimson-red);">Sair</a>
+      </nav>
+    </header>
+
+    <main class="container-usuario">
+      <aside class="sidebar-usuario">
+        <div class="avatar" id="user-avatar"></div>
+        <div class="info-usuario">
+          <h2 id="user-nome">Carregando...</h2>
+          <p id="user-email">@carregando</p>
+        </div>
+        <a href="configuracoes.html" class="btn-editar" style="display: block; text-align: center; text-decoration: none; border-color: var(--tilt-chrome); color: var(--bone-white);">Editar Perfil</a>
+      </aside>
+
+      <section class="conteudo-usuario" style="flex-direction: column;">
+        <div class="bloco-usuario bloco-coluna">
+          <div class="bloco-cabecalho">
+            <h4>Avisos dos organizadores</h4>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <button type="button" id="btn-marcar-todas" class="btn-mini" style="display:none;">Marcar todas como lidas</button>
+              <span id="user-notif-count">0</span>
+            </div>
+          </div>
+          <div id="lista-notificacoes" style="width: 100%;"></div>
+        </div>
+
+        <div class="bloco-usuario bloco-coluna">
+          <div class="bloco-cabecalho">
+            <h4>Minhas Inscrições Ativas</h4>
+            <span id="user-inscricoes-count">0 Campeonatos</span>
+          </div>
+          <div id="lista-inscricoes" style="width: 100%;"></div>
+        </div>
+
+        <div class="bloco-usuario bloco-coluna">
+          <div class="bloco-cabecalho">
+            <h4>Campeonatos que eu organizo</h4>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <a href="criar-campeonato.html" class="btn-mini">+ Criar novo</a>
+              <span id="user-criados-count">0 Campeonatos</span>
+            </div>
+          </div>
+          <div id="lista-criados" style="width: 100%;"></div>
+        </div>
+
+        <div class="bloco-usuario">
+          <h4>Histórico de Partidas</h4>
+          <span id="stat-jogos">0 Jogos</span>
+        </div>
+        <div class="bloco-usuario">
+          <h4>Minhas Estatísticas</h4>
+          <span id="stat-vitorias">0 Vitórias • 0 Derrotas</span>
+        </div>
+        <div class="bloco-usuario" onclick="window.location.href='configuracoes.html'" style="cursor: pointer;">
+          <h4>Configurações da Conta</h4>
+          <span>Acessar</span>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="../copaweb.js?v=7"></script>
+  </body>
+</html>

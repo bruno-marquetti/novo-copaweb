@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Criar Campeonato - Copaweb</title>
+    <link rel="stylesheet" href="../copaweb.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-usuario">
+    <header class="header-padrao">
+      <a href="../index.html" class="logo">
+        <img src="../imagens/logo.jpeg" alt="Copaweb Logo" />
+      </a>
+      <nav>
+        <a href="../index.html">Início</a>
+        <a href="campeonatos.html">Campeonatos</a>
+        <a href="criar-campeonato.html" class="ativo">Criar Campeonato</a>
+        <a href="areausuario.html">Usuário</a>
+        <a href="ajuda.html">Ajuda</a>
+        <a href="login.html" id="btn-nav-login">Entrar</a>
+      </nav>
+    </header>
+
+    <main class="container-principal">
+      <div class="card-config card-config-larga">
+        <h3 id="titulo-pagina">Criar campeonato</h3>
+        <form id="form-campeonato" class="form-config">
+          <div class="form-group">
+            <label for="c-nome">Nome do campeonato *</label>
+            <input type="text" id="c-nome" maxlength="80" required placeholder="Ex.: Copa Relâmpago de Valorant" />
+          </div>
+
+          <div class="form-linha">
+            <div class="form-group">
+              <label for="c-jogo">Modalidade *</label>
+              <select id="c-jogo" required></select>
+            </div>
+            <div class="form-group">
+              <label for="c-plataforma">Plataforma *</label>
+              <select id="c-plataforma" required></select>
+            </div>
+          </div>
+
+          <div class="form-linha">
+            <div class="form-group">
+              <label for="c-tipo">Tipo *</label>
+              <select id="c-tipo" required></select>
+            </div>
+            <div class="form-group">
+              <label for="c-vagas">Número de vagas *</label>
+              <input type="number" id="c-vagas" min="2" max="512" required placeholder="Ex.: 16" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="c-formato">Formato do campeonato *</label>
+            <select id="c-formato" required></select>
+            <small class="dlg-ajuda" id="ajuda-formato"></small>
+            <small class="dlg-ajuda" id="aviso-formato" style="display:none;">Para mudar o formato de um campeonato existente, use "Mudar formato" no painel do organizador (os participantes são avisados).</small>
+          </div>
+
+          <div class="form-linha">
+            <div class="form-group">
+              <label for="c-data">Data de início</label>
+              <input type="date" id="c-data" />
+            </div>
+            <div class="form-group" id="grupo-local" style="display:none;">
+              <label for="c-local">Local (presencial) *</label>
+              <input type="text" id="c-local" maxlength="120" placeholder="Endereço ou nome do espaço" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="c-descricao">Descrição</label>
+            <textarea id="c-descricao" rows="3" maxlength="1500" placeholder="Conte do que se trata, premiação, horários..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="c-regras">Regras</label>
+            <textarea id="c-regras" rows="4" maxlength="3000" placeholder="Regras do campeonato (exibidas no formulário de inscrição)"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="c-extras">Perguntas extras na inscrição (uma por linha)</label>
+            <textarea id="c-extras" rows="3" placeholder="Qual seu rank atual?*&#10;Possui camisa do time?"></textarea>
+            <small class="dlg-ajuda">O formulário já pede apelido, ID no jogo, contato e equipe. Termine a pergunta com * para torná-la obrigatória. Máximo de 10.</small>
+          </div>
+
+          <div id="bloco-aviso-edicao" class="bloco-aviso-edicao" style="display:none;">
+            <h4>Avisar participantes</h4>
+            <div class="form-group">
+              <label for="c-motivo">Motivo da alteração</label>
+              <textarea id="c-motivo" rows="2" placeholder="Ex.: mudança de data por conflito com feriado"></textarea>
+            </div>
+            <label class="dlg-check"><input type="checkbox" id="c-avisar" checked> <span>Enviar aviso com as mudanças e o motivo a todos os inscritos</span></label>
+          </div>
+
+          <button type="submit" class="btn-salvar-config" id="btn-salvar-camp">Criar campeonato</button>
+        </form>
+        <a href="../index.html" id="link-voltar-camp" class="link-voltar" style="text-align: left; margin-top: 20px;">← Voltar para a página principal</a>
+      </div>
+    </main>
+
+    <script type="module" src="../copaweb.js?v=7"></script>
+    <script type="module" src="../criar.js?v=7"></script>
+  </body>
+</html>

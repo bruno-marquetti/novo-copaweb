@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campeonatos - Copaweb</title>
+    <link rel="stylesheet" href="../copaweb.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <header class="header-padrao">
+      <a href="../index.html" class="logo">
+        <img src="../imagens/logo.jpeg" alt="Copaweb Logo" />
+      </a>
+      <nav>
+        <a href="../index.html">Início</a>
+        <a href="campeonatos.html" class="ativo">Campeonatos</a>
+        <a href="criar-campeonato.html">Criar Campeonato</a>
+        <a href="areausuario.html">Usuário</a>
+        <a href="ajuda.html">Ajuda</a>
+        <a href="login.html" id="btn-nav-login">Entrar</a>
+      </nav>
+    </header>
+
+    <main class="container-principal">
+      <div class="topo-camp">
+        <h1>Campeonatos</h1>
+        <a class="btn-novo" href="criar-campeonato.html">+ Novo campeonato</a>
+      </div>
+
+      <section class="barra-filtros" aria-label="Filtros de campeonatos">
+        <input type="search" id="busca" placeholder="Buscar pelo nome..." />
+        <select id="filtro-jogo" aria-label="Modalidade"></select>
+        <select id="filtro-plataforma" aria-label="Plataforma"></select>
+        <select id="filtro-tipo" aria-label="Tipo"></select>
+        <select id="filtro-formato" aria-label="Formato"></select>
+        <select id="filtro-status" aria-label="Status"></select>
+        <button type="button" id="btn-limpar-filtros" class="btn-mini">Limpar</button>
+        <span id="contador-resultados" class="contador-resultados"></span>
+      </section>
+
+      <div class="grid-3-colunas"></div>
+      <button class="btn-card" id="btn-mais" type="button">Carregar mais</button>
+    </main>
+
+    <script type="module" src="../copaweb.js?v=7"></script>
+  </body>
+</html>
