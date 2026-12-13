@@ -712,3 +712,73 @@ a { text-decoration: none; color: inherit; }
 .btn-novo { display: inline-block; text-align: center; }
 .ver-todos { max-width: 280px; margin: 10px auto 0; }
 .titulo-secao { color: var(--bone-white); font-size: 1.3rem; }
+
+.modal-overlay { backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+.modal-overlay.ativo { animation: dlg-fundo 0.18s ease-out; }
+.modal-overlay.ativo .modal-box { animation: dlg-entrar 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+.modal-overlay.saindo { animation: dlg-fundo-sai 0.16s ease-in forwards; }
+.modal-overlay.saindo .dlg-confirm { animation: dlg-sai 0.16s ease-in forwards; }
+@keyframes dlg-fundo { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dlg-fundo-sai { from { opacity: 1; } to { opacity: 0; } }
+@keyframes dlg-entrar { from { opacity: 0; transform: translateY(14px) scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes dlg-sai { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(8px) scale(0.96); } }
+
+.dlg-confirm {
+  width: 92%; max-width: 420px; padding: 32px 28px 24px; text-align: center;
+  background: linear-gradient(180deg, #1b1b20 0%, #131316 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.4);
+  color: var(--bone-white);
+  animation: dlg-entrar 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.dlg-icone {
+  width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(155, 17, 30, 0.18); color: #ff5c6c;
+  box-shadow: 0 0 0 8px rgba(155, 17, 30, 0.07);
+}
+.dlg-icone svg { width: 30px; height: 30px; }
+.dlg-aviso .dlg-icone { background: rgba(241, 196, 15, 0.16); color: #f4c430; box-shadow: 0 0 0 8px rgba(241, 196, 15, 0.06); }
+.dlg-info .dlg-icone { background: rgba(192, 192, 200, 0.14); color: var(--tilt-chrome); box-shadow: 0 0 0 8px rgba(192, 192, 200, 0.05); }
+.dlg-confirm h3 { font-size: 1.25rem; font-weight: 800; margin-bottom: 8px; color: var(--bone-white); }
+.dlg-confirm p { color: var(--tilt-chrome); font-size: 0.92rem; line-height: 1.55; margin-bottom: 0; }
+.dlg-acoes { display: flex; gap: 10px; margin-top: 26px; }
+.dlg-btn {
+  flex: 1; padding: 12px 14px; border-radius: 10px; font-weight: 700; font-size: 0.92rem;
+  cursor: pointer; transition: transform 0.15s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.dlg-btn:active { transform: scale(0.97); }
+.dlg-btn:focus-visible { outline: 2px solid var(--tilt-chrome); outline-offset: 2px; }
+.dlg-btn-sec { background: transparent; color: var(--bone-white); border: 1px solid rgba(255, 255, 255, 0.18); }
+.dlg-btn-sec:hover { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.3); }
+.dlg-btn-pri { background: linear-gradient(135deg, #b8142a, #8a0f1c); color: #fff; border: 1px solid transparent; box-shadow: 0 8px 22px rgba(155, 17, 30, 0.4); }
+.dlg-btn-pri:hover { background: linear-gradient(135deg, #cf1830, #9B111E); box-shadow: 0 10px 26px rgba(155, 17, 30, 0.55); }
+.dlg-aviso .dlg-btn-pri, .dlg-info .dlg-btn-pri { background: var(--bone-white); color: var(--void-black); box-shadow: none; }
+
+.toast-container { gap: 12px; }
+.toast {
+  position: relative; overflow: hidden; gap: 12px; justify-content: flex-start;
+  min-width: 300px; max-width: 400px; padding: 14px 14px 16px 14px; border-radius: 14px;
+  background: rgba(24, 24, 28, 0.96); border: 1px solid rgba(255, 255, 255, 0.08); border-left-width: 4px;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+.toast-icone {
+  flex: 0 0 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 0.85rem; font-weight: 800; background: rgba(46, 204, 113, 0.16); color: #2ecc71;
+}
+.toast.erro .toast-icone { background: rgba(155, 17, 30, 0.28); color: #ff6b78; }
+.toast-msg { flex: 1; line-height: 1.4; }
+.toast .fechar-toast { margin-left: 4px; opacity: 0.6; transition: opacity 0.2s; }
+.toast .fechar-toast:hover { opacity: 1; }
+.toast-barra {
+  position: absolute; left: 0; bottom: 0; height: 3px; width: 100%;
+  background: #2ecc71; transform-origin: left; animation: toast-barra 4.5s linear forwards;
+}
+.toast.erro .toast-barra { background: var(--crimson-red); }
+@keyframes toast-barra { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay.ativo, .modal-overlay.ativo .modal-box, .dlg-confirm, .modal-overlay.saindo, .modal-overlay.saindo .dlg-confirm { animation: none; }
+  .toast-barra { animation: none; }
+}

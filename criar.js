@@ -1,9 +1,9 @@
-import { supabase } from './supabase.js?v=8';
-import { mostrarToast } from './copaweb.js?v=8';
+import { supabase } from './supabase.js?v=9';
+import { mostrarToast } from './copaweb.js?v=9';
 import {
     PLATAFORMAS, TIPOS, FORMATOS,
     rotulo, rotuloJogo, opcoesJogoHTML, opcoesSimplesHTML, formatarData
-} from './catalogo.js?v=8';
+} from './catalogo.js?v=9';
 
 const form = document.getElementById('form-campeonato');
 const idEdicao = Number(new URLSearchParams(window.location.search).get('id')) || null;

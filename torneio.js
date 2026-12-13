@@ -1,14 +1,14 @@
-import { supabase } from './supabase.js?v=8';
-import { mostrarToast } from './copaweb.js?v=8';
+import { supabase } from './supabase.js?v=9';
+import { mostrarToast } from './copaweb.js?v=9';
 import {
     PLATAFORMAS, TIPOS, STATUS, FORMATOS, MOTIVOS_PAUSA, MOTIVOS_REMOCAO,
     rotulo, rotuloJogo, escapeHTML, avatarHTML, buscarPerfis,
-    formatarData, formatarDataHora, nomeRodada, dialogo
-} from './catalogo.js?v=8';
+    formatarData, formatarDataHora, nomeRodada, dialogo, confirmarAcao
+} from './catalogo.js?v=9';
 import {
     gerarPartidas, gerarProximaRodadaSuico, totalRodadasSuico,
     calcularClassificacao, descobrirCampeao
-} from './chaves.js?v=8';
+} from './chaves.js?v=9';
 
 const raiz = document.getElementById('raiz');
 const campId = Number(new URLSearchParams(window.location.search).get('id'));
@@ -407,7 +407,15 @@ async function inscrever() {
 }
 
 async function cancelarInscricao() {
-    if (!confirm('Cancelar sua inscrição neste campeonato?')) return;
+    const ok = await confirmarAcao({
+        titulo: 'Cancelar inscrição?',
+        mensagem: `Você vai perder sua vaga em "${(E.camp && E.camp.nome) || 'este campeonato'}". Se as inscrições ainda estiverem abertas, poderá se inscrever de novo.`,
+        confirmar: 'Cancelar inscrição',
+        cancelar: 'Manter inscrição',
+        tipo: 'perigo',
+        icone: 'usuario'
+    });
+    if (!ok) return;
     await executar(async () => {
         const { error } = await supabase.from('inscricoes').delete().eq('usuario_id', E.uid).eq('campeonato_id', campId);
         if (error) { mostrarToast('Erro ao cancelar: ' + error.message, 'erro'); return; }
@@ -567,7 +575,14 @@ async function novaAtualizacao() {
 }
 
 async function apagarAtualizacao(id) {
-    if (!confirm('Apagar esta atualização?')) return;
+    const ok = await confirmarAcao({
+        titulo: 'Apagar atualização?',
+        mensagem: 'Ela deixará de aparecer para todos os participantes. Essa ação não pode ser desfeita.',
+        confirmar: 'Apagar atualização',
+        cancelar: 'Voltar',
+        tipo: 'perigo'
+    });
+    if (!ok) return;
     await executar(async () => {
         const { error } = await supabase.from('atualizacoes').delete().eq('id', id);
         if (error) mostrarToast('Erro: ' + error.message, 'erro');

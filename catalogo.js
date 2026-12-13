@@ -1,4 +1,4 @@
-import { supabase } from './supabase.js?v=8';
+import { supabase } from './supabase.js?v=9';
 
 export const JOGOS = [
     {
@@ -179,6 +179,65 @@ export function nomeRodada(rodada, totalRodadas) {
     if (faltam === 2) return 'Quartas de final';
     if (faltam === 3) return 'Oitavas de final';
     return `Rodada ${rodada}`;
+}
+
+const ICONES_DLG = {
+    lixeira: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>',
+    usuario: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 8l5 5M22 8l-5 5"/></svg>',
+    aviso: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>'
+};
+
+export function confirmarAcao({ titulo, mensagem = '', confirmar = 'Confirmar', cancelar = 'Voltar', tipo = 'perigo', icone = null }) {
+    return new Promise(resolve => {
+        const anterior = document.activeElement;
+        const nomeIcone = icone || (tipo === 'perigo' ? 'lixeira' : tipo === 'aviso' ? 'aviso' : 'info');
+        const overlay = document.createElement('div');
+        overlay.className = 'modal-overlay ativo dlg-overlay';
+        overlay.innerHTML = `
+            <div class="dlg-confirm dlg-${tipo}" role="alertdialog" aria-modal="true" aria-labelledby="dlg-c-titulo" aria-describedby="dlg-c-msg">
+                <div class="dlg-icone">${ICONES_DLG[nomeIcone] || ICONES_DLG.info}</div>
+                <h3 id="dlg-c-titulo"></h3>
+                <p id="dlg-c-msg"></p>
+                <div class="dlg-acoes">
+                    <button type="button" class="dlg-btn dlg-btn-sec" data-nao></button>
+                    <button type="button" class="dlg-btn dlg-btn-pri" data-sim></button>
+                </div>
+            </div>`;
+        overlay.querySelector('#dlg-c-titulo').textContent = titulo;
+        const msg = overlay.querySelector('#dlg-c-msg');
+        if (mensagem) msg.textContent = mensagem; else msg.remove();
+        const btnNao = overlay.querySelector('[data-nao]');
+        const btnSim = overlay.querySelector('[data-sim]');
+        btnNao.textContent = cancelar;
+        btnSim.textContent = confirmar;
+        document.body.appendChild(overlay);
+
+        let encerrado = false;
+        const fechar = (resposta) => {
+            if (encerrado) return;
+            encerrado = true;
+            document.removeEventListener('keydown', teclas, true);
+            overlay.classList.add('saindo');
+            setTimeout(() => {
+                overlay.remove();
+                if (anterior && typeof anterior.focus === 'function') anterior.focus();
+                resolve(resposta);
+            }, 160);
+        };
+        const teclas = (e) => {
+            if (e.key === 'Escape') { e.preventDefault(); fechar(false); }
+            if (e.key === 'Tab') {
+                e.preventDefault();
+                (document.activeElement === btnNao ? btnSim : btnNao).focus();
+            }
+        };
+        document.addEventListener('keydown', teclas, true);
+        btnNao.addEventListener('click', () => fechar(false));
+        btnSim.addEventListener('click', () => fechar(true));
+        overlay.addEventListener('mousedown', e => { if (e.target === overlay) fechar(false); });
+        (tipo === 'perigo' ? btnNao : btnSim).focus();
+    });
 }
 
 export function dialogo({ titulo, descricao = '', campos = [], confirmar = 'Confirmar', perigo = false, validar = null }) {

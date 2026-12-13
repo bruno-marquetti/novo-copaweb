@@ -1,9 +1,9 @@
-import { supabase } from './supabase.js?v=8';
+import { supabase } from './supabase.js?v=9';
 import {
     PLATAFORMAS, TIPOS, STATUS, FORMATOS,
     rotulo, rotuloJogo, escapeHTML, opcoesJogoHTML, opcoesSimplesHTML, preencherFiltro,
-    formatarDataHora
-} from './catalogo.js?v=8';
+    formatarDataHora, confirmarAcao
+} from './catalogo.js?v=9';
 
 let campeonatosData = [];
 let contagemInscritos = {};
@@ -23,7 +23,8 @@ export function mostrarToast(mensagem, tipo = 'sucesso') {
     }
     const toast = document.createElement('div');
     toast.className = `toast ${tipo}`;
-    toast.innerHTML = `<span>${escapeHTML(mensagem)}</span><button class="fechar-toast">✕</button>`;
+    toast.setAttribute('role', tipo === 'erro' ? 'alert' : 'status');
+    toast.innerHTML = `<span class="toast-icone">${tipo === 'erro' ? '!' : '✓'}</span><span class="toast-msg">${escapeHTML(mensagem)}</span><button class="fechar-toast" aria-label="Fechar">✕</button><i class="toast-barra"></i>`;
     container.appendChild(toast);
     setTimeout(() => toast.classList.add('show'), 10);
     toast.querySelector('.fechar-toast').onclick = () => {
@@ -524,7 +525,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     window.cancelarInscricaoArea = async function (idCamp) {
         const session = await obterSessao();
         if (!session) return;
-        if (!confirm('Cancelar sua inscrição neste campeonato?')) return;
+        const ok = await confirmarAcao({
+            titulo: 'Cancelar inscrição?',
+            mensagem: 'Você vai perder sua vaga neste campeonato. Se as inscrições ainda estiverem abertas, poderá se inscrever de novo.',
+            confirmar: 'Cancelar inscrição',
+            cancelar: 'Manter inscrição',
+            tipo: 'perigo',
+            icone: 'usuario'
+        });
+        if (!ok) return;
         const { error } = await supabase
             .from('inscricoes').delete()
             .eq('usuario_id', session.user.id).eq('campeonato_id', Number(idCamp));
